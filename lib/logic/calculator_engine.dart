@@ -1,15 +1,17 @@
 
 class CalculatorEngine {
+  //variables store
   double? total; 
   String? pendingOperator; // the operator waiting to be applied
-
+// clear()=>Ac
   void clear() {
     total = null;
     pendingOperator = null;
   }
+
   String? applyPendingOperation(double nextNumber) {
     if (total == null) {
-      total = nextNumber;
+      total = nextNumber; //first num direct save
       return null; // no error
     }
 
@@ -25,7 +27,7 @@ class CalculatorEngine {
         break;
       case '/':
         if (nextNumber == 0) {
-          return 'Cannot divide by zero'; // same guard as your console code
+          return 'Cannot divide by zero';
         }
         total = total! / nextNumber;
         break;
@@ -38,17 +40,17 @@ class CalculatorEngine {
 
 
   double? previewResult(double nextNumber) {
-    if (total == null) return nextNumber;
+    if (total == null) return nextNumber;//only first number
 
     switch (pendingOperator) {
       case '+':
-        return total! + nextNumber;
+        return total! + nextNumber;//add dont save
       case '-':
         return total! - nextNumber;
       case '*':
         return total! * nextNumber;
       case '/':
-        if (nextNumber == 0) return null; // can't preview divide-by-zero
+        if (nextNumber == 0) return null; // can't preview 
         return total! / nextNumber;
       default:
         return nextNumber;
@@ -57,29 +59,29 @@ class CalculatorEngine {
 
   String formatResult(double value) {
     
-    bool isWhole = (value == value.roundToDouble());
+    bool isWhole = (value == value.roundToDouble());//is it decimal
 
     String numberStr;
 
     if (isWhole) {
    
-      numberStr = value.toStringAsFixed(0);
+      numberStr = value.toStringAsFixed(0);//69
     } else {
 
-      numberStr = value.toStringAsFixed(4);
+      numberStr = value.toStringAsFixed(4);//69.500
 
    
       while (numberStr.endsWith('0')) {
-        numberStr = numberStr.substring(0, numberStr.length - 1);
+        numberStr = numberStr.substring(0, numberStr.length - 1);//remove zero
       }
 
       
       if (numberStr.endsWith('.')) {
-        numberStr = numberStr.substring(0, numberStr.length - 1);
+        numberStr = numberStr.substring(0, numberStr.length - 1);//remove only one dot
       }
     }
 
-    return _addThousandsSeparator(numberStr);
+    return _addThousandsSeparator(numberStr); //comma
   }
 
   String _addThousandsSeparator(String numberStr) {
@@ -87,7 +89,7 @@ class CalculatorEngine {
     bool isNegative = false;
     if (numberStr.startsWith('-')) {
       isNegative = true;
-      numberStr = numberStr.substring(1); 
+      numberStr = numberStr.substring(1); //remove minus
     }
 
     String intPart;
@@ -106,13 +108,14 @@ class CalculatorEngine {
     String result = '';
     int digitsSoFar = 0;
 
-    for (int i = intPart.length - 1; i >= 0; i--) {
+    for (int i = intPart.length - 1; i >= 0; i--)//right to left
+     {
       result = intPart[i] + result; 
       digitsSoFar = digitsSoFar + 1;
 
   
       if (digitsSoFar % 3 == 0 && i != 0) {
-        result = ',' + result;
+        result = ',' + result;//3 digits ka bad comma
       }
     }
 
@@ -120,6 +123,6 @@ class CalculatorEngine {
       result = '-' + result;
     }
 
-    return result + decimalPart;
+    return result + decimalPart; //final add
   }
 }
